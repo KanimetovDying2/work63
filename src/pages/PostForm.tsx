@@ -11,7 +11,9 @@ const PostForm = () => {
     title: "",
     text: "",
   });
+
   const [loading, setLoading] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   useEffect(() => {
     const singleAxiosCheck = async () => {
@@ -42,6 +44,7 @@ const PostForm = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
+      setIsSubmitting(true);
       if (id) {
         await axiosApi.put(`/posts/${id}.json`, {
           ...form,
@@ -57,6 +60,8 @@ const PostForm = () => {
       navigate("/");
     } catch (error) {
       console.log(error);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -98,13 +103,18 @@ const PostForm = () => {
           />
         </div>
         <div className="d-flex gap-2">
-          <button type="submit" className="btn btn-success px-4">
-            Save Post
+          <button
+            type="submit"
+            className="btn btn-success px-4"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Saving..." : "Save Post"}
           </button>
           <button
             type="button"
             className="btn btn-outline-secondary"
             onClick={() => navigate("/")}
+            disabled={isSubmitting}
           >
             Cancel
           </button>
