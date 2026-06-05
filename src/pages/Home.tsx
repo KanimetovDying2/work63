@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import type { Post } from "../types";
 import axiosApi from "../api/axiosApi";
 import { Link } from "react-router-dom";
+import Spinner from "../components/Spinner";
 
 const Home = () => {
   const [posts, setPosts] = useState<Post[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
 
   const fetchData = async () => {
     try {
@@ -23,12 +25,19 @@ const Home = () => {
       setPosts(postsList);
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
 
   useEffect(() => {
     void fetchData();
   }, []);
+
+  if (loading) {
+    return <Spinner />;
+  }
+
   return (
     <div className="posts-container">
       <h1>Home page</h1>
@@ -38,7 +47,6 @@ const Home = () => {
         posts.map((post) => (
           <div key={post.id} className="post-card">
             <h4>{post.title}</h4>
-            {/* {post.text} */}
             <small>{post.date}</small>
             <br />
             <Link to={`/posts/${post.id}`}>Read More</Link>

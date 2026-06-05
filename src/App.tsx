@@ -12,6 +12,7 @@ const App = () => {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="posts" element={<Home />} />
         <Route path="new-post" element={<PostForm />} />
         <Route path="posts/:id" element={<PostDetail />} />
         <Route path="posts/:id/edit" element={<PostForm />} />

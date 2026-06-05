@@ -9,3 +9,8 @@ export interface PostMutation {
   title: string;
   text: string;
 }
+
+export interface StaticPageData {
+  title: string;
+  content: string;
+}
