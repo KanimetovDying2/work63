@@ -23,9 +23,11 @@ const About = () => {
   }
 
   return (
-    <div>
-      <h1>{data.title}</h1>
-      <p>{data.content}</p>
+    <div className="card shadow-sm p-4 bg-light">
+      <h1 className="text-dark border-bottom pb-2">{data.title}</h1>
+      <p className="lead mt-3 text-muted" style={{ whiteSpace: "pre-wrap" }}>
+        {data.content}
+      </p>
     </div>
   );
 };

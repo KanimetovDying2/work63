@@ -40,18 +40,32 @@ const Home = () => {
 
   return (
     <div className="posts-container">
-      <h1>Home page</h1>
+      <h1 className="mb-4">Home page</h1>
       {posts.length === 0 ? (
-        <p>Add posts to start seeing them!</p>
+        <div className="alert alert-info">Add posts to start seeing them!</div>
       ) : (
-        posts.map((post) => (
-          <div key={post.id} className="post-card">
-            <h4>{post.title}</h4>
-            <small>{post.date}</small>
-            <br />
-            <Link to={`/posts/${post.id}`}>Read More</Link>
-          </div>
-        ))
+        <div className="row row-cols-1 row-cols-md-2 g-4">
+          {posts.map((post) => (
+            <div key={post.id} className="col">
+              <div className="card h-100 shadow-sm">
+                <div className="card-body d-flex flex-column">
+                  <h4 className="card-title text-primary">{post.title}</h4>
+                  <h6 className="card-subtitle mb-2 text-muted small">
+                    {new Date(post.date).toLocaleDateString()}
+                  </h6>
+                  <div className="mt-auto">
+                    <Link
+                      to={`/posts/${post.id}`}
+                      className="btn btn-outline-primary btn-sm mt-2"
+                    >
+                      Read More &gt;&gt;
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       )}
     </div>
   );

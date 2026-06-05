@@ -29,12 +29,27 @@ const PostDetail = () => {
   }
 
   return (
-    <div>
-      <h1>{post.title}</h1>
-      <small>{post.date}</small>
-      <p>{post.text}</p>
-      <Link to={`/posts/${id}/edit`}>Click to edit post</Link>
-      <button onClick={handleDelete}>Delete post</button>
+    <div className="card shadow-sm p-4">
+      <div className="card-body">
+        <h1 className="card-title border-bottom pb-2">{post.title}</h1>
+        <div className="text-muted small mb-3">
+          Published: {new Date(post.date).toLocaleString()}
+        </div>
+        <p
+          className="card-text fs-5 style-text text-secondary"
+          style={{ whiteSpace: "pre-wrap" }}
+        >
+          {post.text}
+        </p>
+        <div className="mt-4 border-top pt-3 d-flex gap-2">
+          <Link to={`/posts/${id}/edit`} className="btn btn-warning text-white">
+            Click to edit post
+          </Link>
+          <button onClick={handleDelete} className="btn btn-danger">
+            Delete post
+          </button>
+        </div>
+      </div>
     </div>
   );
 };
