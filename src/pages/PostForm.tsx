@@ -1,8 +1,10 @@
 import { useState } from "react";
 import type { PostMutation } from "../types";
 import axiosApi from "../api/axiosApi";
+import { useNavigate } from "react-router-dom";
 
 const PostForm = () => {
+  const navigate = useNavigate();
   const [form, setForm] = useState<PostMutation>({
     title: "",
     text: "",
@@ -22,6 +24,7 @@ const PostForm = () => {
         date: new Date().toISOString(),
       });
       setForm({ title: "", text: "" });
+      navigate("/");
     } catch (error) {
       console.log(error);
     }

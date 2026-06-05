@@ -8,7 +8,18 @@ const Home = () => {
   const fetchData = async () => {
     try {
       const response = await axiosApi.get("/posts.json");
-      setPosts(response.data);
+      if (!response.data) {
+        setPosts([]);
+        return;
+      }
+
+      const postsList = Object.keys(response.data).map((key) => {
+        return {
+          id: key,
+          ...response.data[key],
+        };
+      });
+      setPosts(postsList);
     } catch (error) {
       console.log(error);
     }
@@ -18,8 +29,19 @@ const Home = () => {
     void fetchData();
   }, []);
   return (
-    <div>
+    <div className="posts-container">
       <h1>Home page</h1>
+      {posts.length === 0 ? (
+        <p>Add posts to start seeing them!</p>
+      ) : (
+        posts.map((post) => (
+          <div key={post.id} className="post-card">
+            {post.title}
+            {post.text}
+            {post.date}
+          </div>
+        ))
+      )}
     </div>
   );
 };
