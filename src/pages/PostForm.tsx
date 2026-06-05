@@ -29,6 +29,8 @@ const PostForm = () => {
         } finally {
           setLoading(false);
         }
+      } else {
+        setForm({ title: "", text: "" });
       }
     };
     void singleAxiosCheck();
