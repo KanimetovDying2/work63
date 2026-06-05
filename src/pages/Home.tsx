@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Post } from "../types";
 import axiosApi from "../api/axiosApi";
+import { Link } from "react-router-dom";
 
 const Home = () => {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -36,9 +37,11 @@ const Home = () => {
       ) : (
         posts.map((post) => (
           <div key={post.id} className="post-card">
-            {post.title}
-            {post.text}
-            {post.date}
+            <h4>{post.title}</h4>
+            {/* {post.text} */}
+            <small>{post.date}</small>
+            <br />
+            <Link to={`/posts/${post.id}`}>Read More</Link>
           </div>
         ))
       )}
